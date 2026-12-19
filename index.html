@@ -3,56 +3,96 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AB-Ziq Traders | Solar Experts</title>
+  <title>AB-Ziq Traders | Electrical & Solar Accessories Store</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <img src="logo.PNG" alt="AB-Ziq Traders Logo" class="nav-logo">
-  </nav>
-
-  <!-- Hero Headline Section -->
-  <header class="hero">
-    <h1>Reliable Solar Energy Solutions</h1>
-    <p>Professional installation and maintenance for homes and businesses in Lahore.</p>
-    <a href="https://wa.me/923249433209" class="btn-whatsapp" target="_blank">Get a Free Quote</a>
-  </header>
-
-  <!-- Featured Technical Showcase Section -->
-  <div class="profile-container">
-      
-      <!-- Left Side: Solar Panel Hardware Presentation (Updated to panel.jpg) -->
-      <div class="profile-image-box">
-          <img src="panel.jpg" alt="Premium Tier-1 Solar Panel Installation" class="profile-img">
-      </div>
-      
-      <!-- Right Side: Engineering Authority Statement -->
-      <div class="profile-text-box">
-          <h3>Message from the Chief Engineer</h3>
-          <p>
-              As a registered electrical engineer, my mission is to design solar systems that genuinely slash your LESCO bills. We don't believe in shortcuts. Every home and commercial design under AB-Ziq Traders uses premium, verified tier-1 components engineered to withstand Lahore's intense summer heat. Let's build your sustainable energy system together.
-          </p>
-      </div>
+  <!-- Top Trust Bar -->
+  <div class="top-bar">
+    <span>Same-Day Dispatch in Lahore</span>
+    <span>•</span>
+    <span>PEC-Engineered Verified Components</span>
+    <span>•</span>
+    <span>Cash / Bank Transfer & WhatsApp Ordering</span>
   </div>
 
-  <!-- Core Engineering Services -->
-  <section class="services">
-    <div class="service-card">
-      <h3>Solar Installation</h3>
-      <p>High-efficiency panels engineered for maximum power output.</p>
+  <!-- Header & Cart Trigger -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-area">
+        <img src="logo.PNG" alt="AB-Ziq Traders - Solar Experts" class="nav-logo">
+      </div>
+      <div class="header-actions">
+        <a href="https://wa.me/923249433209" target="_blank" class="header-wa-link">Chat With Engineer</a>
+        <button class="cart-toggle-btn" onclick="toggleCart()">
+          🛒 Cart (<span id="cart-count">0</span>)
+        </button>
+      </div>
     </div>
-    <div class="service-card">
-      <h3>Technical Maintenance</h3>
-      <p>Expert troubleshooting and hardware maintenance to keep your system running.</p>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Electrical & Solar Accessories Store</h1>
+      <p>Tier-1 protection devices, DC cables, MC4 connectors, inverters, and earthing kits supplied across Lahore and Pakistan.</p>
+      <a href="#catalog" class="btn-primary">Browse Catalog</a>
     </div>
   </section>
 
-  <!-- Footer Info -->
-  <footer>
-    <p>&copy; 2026 AB-Ziq Traders | General Order Suppliers</p>
+  <!-- Main Catalog Area -->
+  <main id="catalog" class="store-container">
+    <div class="controls-bar">
+      <input type="text" id="search-input" class="search-box" placeholder="Search breakers, SPD, MC4, cables, inverters..." oninput="renderProducts()">
+      
+      <div class="category-tabs">
+        <button class="cat-btn active" onclick="filterCategory('All', this)">All Products</button>
+        <button class="cat-btn" onclick="filterCategory('Protection', this)">Solar Protection</button>
+        <button class="cat-btn" onclick="filterCategory('Cables', this)">Cables & Connectors</button>
+        <button class="cat-btn" onclick="filterCategory('Inverters', this)">Inverters</button>
+        <button class="cat-btn" onclick="filterCategory('Earthing', this)">Earthing & Mounting</button>
+      </div>
+    </div>
+
+    <!-- Product Grid (Auto-populated by JavaScript) -->
+    <div id="product-grid" class="product-grid"></div>
+  </main>
+
+  <!-- Slide-out Shopping Cart Sidebar -->
+  <div id="cart-overlay" class="cart-overlay" onclick="toggleCart()"></div>
+  <aside id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h2>Your Order Cart</h2>
+      <button class="close-cart" onclick="toggleCart()">&times;</button>
+    </div>
+
+    <div id="cart-items" class="cart-items">
+      <p class="empty-cart-msg">Your cart is currently empty.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Estimated Total:</span>
+        <strong id="cart-total">PKR 0</strong>
+      </div>
+      <div class="checkout-fields">
+        <input type="text" id="customer-name" placeholder="Your Name / Company">
+        <input type="text" id="customer-city" placeholder="City / Area (e.g. DHA Lahore)">
+      </div>
+      <button class="btn-whatsapp-checkout" onclick="checkoutWhatsApp()">
+        Order via WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p><strong>AB-Ziq Traders</strong> | General Order Suppliers & Solar Experts</p>
+    <p>Lahore, Pakistan • WhatsApp: +92 324 9433209</p>
+    <p class="copyright">&copy; 2026 AB-Ziq Traders. All rights reserved.</p>
   </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
